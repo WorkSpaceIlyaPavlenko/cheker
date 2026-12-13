@@ -1,0 +1,14 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=.3,nodesep=.5,ranksep=.65]; node [shape=box,fontname="DejaVu Sans",fontsize=13,margin=".18,.15"]; edge [style=dashed,arrowhead=open,fontname="DejaVu Sans",fontsize=10];
+ ui [label="«component» UI и API\ncli.mjs / api.mjs / web.mjs\nКоманды и единый ответ"];
+ service [label="«component» TicketService\nservice.mjs\nСценарии и границы операций"];
+ validator [label="«component» Validation\nvalidation.mjs\nПоля и контрактные ошибки"];
+ classifier [label="«component» Categorizer\ncategorizer.mjs\nПравила категоризации"];
+ repo [label="«component» JsonRepository\nrepository.mjs\nЧтение и сохранение"];
+ catalog [label="«component» RuleCatalog\ncatalog.mjs\nСловарь и версия правил"];
+ ui -> service [label="операции"]; ui -> repo [label="сборка",constraint=false]; ui -> validator [label="ошибки",constraint=false];
+ service -> classifier [label="assess"]; service -> validator [label="validate"];service -> repo [label="read / save"];
+ classifier -> catalog [label="правила"];repo -> catalog [label="начальный набор"];
+ repo -> validator [label="AppError",constraint=false];
+ {rank=same;classifier;repo;validator;}
+}

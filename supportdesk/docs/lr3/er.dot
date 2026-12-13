@@ -1,0 +1,11 @@
+digraph ER {
+ graph [rankdir=TB,bgcolor=white,pad=.4,nodesep=.8,ranksep=.85];node [shape=box,fontname="DejaVu Sans",fontsize=13,margin=".2,.15"];edge [fontname="DejaVu Sans",fontsize=11,dir=both,arrowtail=tee,arrowhead=ocrow,labeldistance=2];
+ user [label="User\nPK id : string\lrole : requester\l"];
+ ticket [label="Ticket\nPK id : integer\lFK ownerId : string\lFK categoryId : string\lFK ruleSetId : integer\ltitle, description : string\lstatus : Новая\lcreatedAt : ISO 8601\lassessment : JSON snapshot\l"];
+ cat [label="Category\nPK id : string\lДоступ, Сеть, Оборудование, ПО,\lПрочее, Требует уточнения\l"];
+ rule [label="RuleSet\nPK id : integer\lminDistinct : integer\lcategories : JSON dictionary\l"];
+ user -> ticket [label="создаёт",taillabel="1",headlabel="0..N"];
+ rule -> ticket [label="применён",taillabel="1",headlabel="0..N"];
+ ticket -> cat [label="назначена",arrowtail=ocrow,arrowhead=tee,taillabel="0..N",headlabel="1"];
+ {rank=same;user;rule;}
+}

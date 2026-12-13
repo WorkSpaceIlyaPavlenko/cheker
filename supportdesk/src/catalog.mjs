@@ -1,0 +1,2 @@
+export const ruleSet={id:2,minDistinct:2,categories:{Доступ:['пароль','логин','учетная','авторизация'],Сеть:['интернет','сеть','vpn','wifi'],Оборудование:['принтер','монитор','клавиатура','мышь'],ПО:['программа','приложение','установка','обновление']}};
+export function initialStore(){return {users:[{id:'demo',role:'requester'},{id:'demo2',role:'requester'}],categories:[...Object.keys(ruleSet.categories),'Прочее','Требует уточнения'].map(id=>({id})),ruleSets:[structuredClone(ruleSet)],tickets:[]};}
