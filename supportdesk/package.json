@@ -1,0 +1,10 @@
+{
+  "name": "supportdesk-lab",
+  "version": "0.3.0",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node src/web.mjs",
+    "test": "node --test tests/supportdesk.test.mjs tests/lr5-release.test.mjs && node tests/lr4-runner.mjs"
+  }
+}
