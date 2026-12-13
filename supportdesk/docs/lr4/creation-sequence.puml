@@ -1,0 +1,49 @@
+@startuml
+skinparam monochrome true
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+hide footbox
+participant "UI / API" as UI
+participant "TicketService" as S
+participant "Validation" as V
+participant "Categorizer" as C
+participant "JsonRepository" as R
+UI -> S : create(ownerId, title, description)
+S -> V : validateText(title, description)
+alt неверные поля
+V --> S : VALIDATION
+S --> UI : ok=false; запись не создаётся
+else поля корректны
+V --> S : очищенный текст
+S -> R : read()
+alt чтение невозможно
+R --> S : STORAGE
+S --> UI : ok=false
+else данные прочитаны
+R --> S : справочники и заявки
+S -> S : проверить ownerId
+alt пользователь отсутствует
+S --> UI : NOT_FOUND
+else пользователь найден
+S -> C : assess(текст)
+C --> S : категория, признаки, причина, версия
+note over S,C
+0 категорий: Прочее
+1 категория и 1 признак: Требует уточнения
+1 категория и не менее 2 разных признаков:
+автоматическая категория
+несколько категорий: Требует уточнения
+end note
+S -> S : сформировать Ticket
+S -> R : save(данные + Ticket)
+alt запись успешна
+R --> S : завершено
+S --> UI : ok=true; Ticket
+else ошибка записи
+R --> S : STORAGE
+S --> UI : ok=false; без подтверждения успеха
+end
+end
+end
+end
+@enduml

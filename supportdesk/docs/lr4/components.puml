@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam componentStyle rectangle
+top to bottom direction
+component "UI / API\nweb.mjs, api.mjs, cli.mjs\nКоманды и ответы" as UI
+component "TicketService\nservice.mjs\nСценарии" as S
+component "Validation\nvalidation.mjs\nКодовые точки Unicode" as V
+component "Categorizer\ncategorizer.mjs\nПризнаки и категории" as C
+component "JsonRepository\nrepository.mjs\nJSON и ссылки" as R
+component "RuleCatalog\ncatalog.mjs\nПравило версии 2" as K
+artifact "Набор проверок ЛР4\nlr4-runner.mjs\n18 сценариев" as T
+UI ..> S : операции
+UI ..> R : сборка
+UI ..> V : формат ошибки
+S ..> V : validateText
+S ..> C : assess
+S ..> R : read / save
+C ..> K : словарь
+R ..> K : начальный набор
+R ..> V : AppError
+T ..> UI : createApi
+@enduml

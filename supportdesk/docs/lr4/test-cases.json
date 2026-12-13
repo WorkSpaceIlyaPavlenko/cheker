@@ -1,0 +1,318 @@
+[
+  {
+    "id": "TC-01",
+    "type": "позитивный",
+    "requirement": "ФТ-08",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "Wi-Fi сеть",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "OK:Сеть",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-02",
+    "type": "граничный",
+    "requirement": "ФТ-06",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "Нужна консультация",
+      "description": "Прошу объяснить порядок работы"
+    },
+    "expected": "NO_MATCH",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-03",
+    "type": "граничный",
+    "requirement": "ФТ-05 v2",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "Не работает wifi",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-04",
+    "type": "граничный",
+    "requirement": "ФТ-05 v2",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "wifi сеть",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "OK:Сеть",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-05",
+    "type": "граничный",
+    "requirement": "ФТ-05 v2",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "wifi wifi",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-06",
+    "type": "негативный",
+    "requirement": "ФТ-07",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "пароль логин vpn",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-07",
+    "type": "позитивный",
+    "requirement": "ФТ-03",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "УЧЁТНАЯ и ЛОГИН",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "OK:Доступ",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-08",
+    "type": "негативный",
+    "requirement": "ФТ-04",
+    "operation": "classifyAuto",
+    "input": {
+      "title": "интернетный ресурс",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "NO_MATCH",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать classifyAuto с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-09",
+    "type": "граничный",
+    "requirement": "ФТ-01,02",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "Сбой",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "VALIDATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-10",
+    "type": "граничный",
+    "requirement": "ФТ-01",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "xxxxx",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "OK:Прочее",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-11",
+    "type": "граничный",
+    "requirement": "ФТ-01",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "OK:Прочее",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-12",
+    "type": "граничный",
+    "requirement": "ФТ-01,02",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "VALIDATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-13",
+    "type": "граничный",
+    "requirement": "ФТ-01,02",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "Нужна помощь",
+      "description": "xxxxxxxxx"
+    },
+    "expected": "VALIDATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-14",
+    "type": "граничный",
+    "requirement": "ФТ-01",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "Нужна помощь",
+      "description": "xxxxxxxxxx"
+    },
+    "expected": "OK:Прочее",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-15",
+    "type": "негативный",
+    "requirement": "ФТ-01,02",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "😀😀😀",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "VALIDATION",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-16",
+    "type": "негативный",
+    "requirement": "ФТ-09",
+    "operation": "create",
+    "input": {
+      "ownerId": "unknown",
+      "title": "wifi сеть",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "NOT_FOUND",
+    "precondition": "Новый временный файл; demo и demo2 существуют",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-17",
+    "type": "негативный",
+    "requirement": "TECH-01",
+    "operation": "create",
+    "input": {
+      "ownerId": "demo",
+      "title": "wifi сеть",
+      "description": "После подключения возникла проблема"
+    },
+    "expected": "STORAGE",
+    "precondition": "Повреждённый JSON",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать create с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  },
+  {
+    "id": "TC-18",
+    "type": "негативный",
+    "requirement": "ФТ-09",
+    "operation": "show",
+    "input": {
+      "ownerId": "demo2",
+      "id": 1
+    },
+    "expected": "NOT_FOUND",
+    "precondition": "Есть заявка demo с номером 1",
+    "steps": [
+      "Подготовить независимое хранилище",
+      "Вызвать show с указанными данными",
+      "Сравнить код и категорию; при отказе проверить отсутствие новой записи"
+    ]
+  }
+]
