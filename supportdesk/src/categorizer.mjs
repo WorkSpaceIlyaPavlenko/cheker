@@ -1,12 +1,30 @@
 import {ruleSet} from './catalog.mjs';
+
+function collectTokens(title,description){
+ const normalized=(title+' '+description)
+  .toLowerCase()
+  .replaceAll('ё','е')
+  .replace(/(?<![\p{L}\p{N}])wi[ \-\u2010-\u2015]?fi(?![\p{L}\p{N}])/gu,'wifi');
+ return new Set(normalized.match(/[\p{L}\p{N}]+/gu)||[]);
+}
+
+function findEvidence(tokens,categories){
+ return Object.fromEntries(Object.entries(categories)
+  .map(([category,words])=>[category,words.filter(word=>tokens.has(word)).sort()])
+  .filter(([,words])=>words.length));
+}
+
+function chooseCategory(candidates,evidence,minDistinct){
+ if(!candidates.length)return ['Прочее','Признаки не найдены'];
+ if(candidates.length>1)return ['Требует уточнения','Несколько категорий'];
+ const category=candidates[0];
+ if(evidence[category].length<minDistinct)return ['Требует уточнения','Недостаточно разных признаков'];
+ return [category,'Два или более разных признака одной категории'];
+}
+
 export function assess({title,description}){
- const text=(title+' '+description).toLowerCase().replaceAll('ё','е').replace(/\bwi[ -]?fi\b/g,'wifi');
- const tokens=new Set(text.match(/[\p{L}\p{N}]+/gu)||[]);
- const evidence=Object.fromEntries(Object.entries(ruleSet.categories).map(([k,words])=>[k,words.filter(w=>tokens.has(w)).sort()]).filter(([,v])=>v.length));
- const candidates=Object.keys(evidence);let category,reason;
- if(!candidates.length){category='Прочее';reason='Признаки не найдены';}
- else if(candidates.length>1){category='Требует уточнения';reason='Несколько категорий';}
- else if(evidence[candidates[0]].length<ruleSet.minDistinct){category='Требует уточнения';reason='Недостаточно разных признаков';}
- else{category=candidates[0];reason='Два или более разных признака одной категории';}
- return {categoryId:category,candidates,evidence,reason,ruleSetId:ruleSet.id};
+ const evidence=findEvidence(collectTokens(title,description),ruleSet.categories);
+ const candidates=Object.keys(evidence);
+ const [categoryId,reason]=chooseCategory(candidates,evidence,ruleSet.minDistinct);
+ return {categoryId,candidates,evidence,reason,ruleSetId:ruleSet.id};
 }
